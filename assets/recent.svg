@@ -1,18 +1,83 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="366" viewBox="0 0 1060 366">
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="246" viewBox="0 0 1060 246">
 <title>30 days ending 2026-12-13 · Activity grade S · 100/100</title>
+<style>
+@keyframes rise { from { opacity:0; transform:translateY(9px) } }
+@keyframes trace { from { stroke-dasharray:0 100 } }
+@keyframes grow { from { transform:scaleY(0) } }
+@media (prefers-reduced-motion:no-preference) {
+  .panel,.item { animation:rise 480ms cubic-bezier(.22,1,.36,1) backwards }
+  .ring { animation:trace 950ms cubic-bezier(.3,0,.16,1) 240ms backwards }
+  .bar { transform-origin:0 232px; animation:grow 420ms cubic-bezier(.22,1,.36,1) backwards }
+}
+</style>
+
 <defs>
-<linearGradient id="glass" x2="1" y2=".45"><stop stop-color="#f6dbfc"/><stop offset=".48" stop-color="#faf5fc"/><stop offset="1" stop-color="#eae1ff"/></linearGradient>
-<linearGradient id="ring" x2=".8" y2="1"><stop stop-color="#ff87e0"/><stop offset=".55" stop-color="#ac60fc"/><stop offset="1" stop-color="#7751ed"/></linearGradient>
-<radialGradient id="halo"><stop stop-color="white"/><stop offset=".7" stop-color="#fff7ff"/><stop offset="1" stop-color="#f4cbff"/></radialGradient>
+<linearGradient id="night" x2="1" y2=".23">
+  <stop stop-color="#44204d"/><stop offset=".29" stop-color="#221630"/>
+  <stop offset=".68" stop-color="#19162e"/><stop offset="1" stop-color="#202447"/>
+</linearGradient>
+<linearGradient id="glow" x2=".95" y2=".75">
+  <stop stop-color="#87edff"/><stop offset=".44" stop-color="#ab78ff"/><stop offset="1" stop-color="#ff86dc"/>
+</linearGradient>
+<radialGradient id="halo">
+  <stop stop-color="#271732"/><stop offset=".65" stop-color="#20142e"/>
+  <stop offset=".82" stop-color="#7c42b3" stop-opacity=".48"/><stop offset="1" stop-color="#912fac" stop-opacity="0"/>
+</radialGradient>
 </defs>
-<rect width="1060" height="366" rx="25" fill="url(#glass)"/>
-<g font-family="Arial,sans-serif" fill="#211d27">
-<g transform="translate(178 183)" text-anchor="middle">
-<circle r="124" fill="url(#halo)" stroke="white" stroke-width="14"/>
-<circle r="124" fill="none" stroke="url(#ring)" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100" transform="rotate(-90)" opacity="1"/>
-<text y="-57" fill="#5b34a0" font-size="17" letter-spacing="3">ACTIVITY</text>
-<text y="31" font-size="94" letter-spacing="-5" fill="#55279e">S</text>
-<text y="73" font-size="22" fill="#5b34a0">100 / 100</text></g>
-<text x="365" y="58" font-size="32" letter-spacing="-1">Last 30 days</text>
-<text x="1010" y="56" font-size="19" text-anchor="end" fill="#635b6d">14 Nov – 13 Dec 2026</text>
-<path d="M365 79H1010 M365 247H1010" stroke="#dacbeb"/><text x="366" y="124" font-size="24" fill="#4b4456">Commits</text><text x="668" y="124" text-anchor="end" font-size="28">189</text><text x="366" y="173" font-size="24" fill="#4b4456">Pull requests</text><text x="668" y="173" text-anchor="end" font-size="28">7</text><text x="366" y="222" font-size="24" fill="#4b4456">Issues</text><text x="668" y="222" text-anchor="end" font-size="28">1</text><text x="707" y="124" font-size="24" fill="#4b4456">Reviews</text><text x="1009" y="124" text-anchor="end" font-size="28">0</text><text x="707" y="173" font-size="24" fill="#4b4456">Repositories</text><text x="1009" y="173" text-anchor="end" font-size="28">4</text><text x="707" y="222" font-size="24" fill="#4b4456">Commit days</text><text x="1009" y="222" text-anchor="end" font-size="28">27</text><text x="365" y="309" font-size="20" fill="#5b34a0">Daily commits</text><rect x="533" y="326" width="11" height="4" rx="4" fill="url(#ring)" opacity="0.22"/><rect x="549" y="306.72727272727275" width="11" height="23.272727272727273" rx="4" fill="url(#ring)" opacity="1"/><rect x="565" y="292.1818181818182" width="11" height="37.81818181818182" rx="4" fill="url(#ring)" opacity="1"/><rect x="581" y="295.0909090909091" width="11" height="34.90909090909091" rx="4" fill="url(#ring)" opacity="1"/><rect x="597" y="326" width="11" height="4" rx="4" fill="url(#ring)" opacity="1"/><rect x="613" y="298.0" width="11" height="32.0" rx="4" fill="url(#ring)" opacity="1"/><rect x="629" y="283.45454545454544" width="11" height="46.54545454545455" rx="4" fill="url(#ring)" opacity="1"/><rect x="645" y="298.0" width="11" height="32.0" rx="4" fill="url(#ring)" opacity="1"/><rect x="661" y="324.1818181818182" width="11" height="5.818181818181818" rx="4" fill="url(#ring)" opacity="1"/><rect x="677" y="292.1818181818182" width="11" height="37.81818181818182" rx="4" fill="url(#ring)" opacity="1"/><rect x="693" y="326" width="11" height="4" rx="4" fill="url(#ring)" opacity="1"/><rect x="709" y="312.54545454545456" width="11" height="17.454545454545453" rx="4" fill="url(#ring)" opacity="1"/><rect x="725" y="309.6363636363636" width="11" height="20.363636363636363" rx="4" fill="url(#ring)" opacity="1"/><rect x="741" y="309.6363636363636" width="11" height="20.363636363636363" rx="4" fill="url(#ring)" opacity="1"/><rect x="757" y="286.3636363636364" width="11" height="43.63636363636363" rx="4" fill="url(#ring)" opacity="1"/><rect x="773" y="315.45454545454544" width="11" height="14.545454545454545" rx="4" fill="url(#ring)" opacity="1"/><rect x="789" y="326" width="11" height="4" rx="4" fill="url(#ring)" opacity="0.22"/><rect x="805" y="266.0" width="11" height="64.0" rx="4" fill="url(#ring)" opacity="1"/><rect x="821" y="326" width="11" height="4" rx="4" fill="url(#ring)" opacity="1"/><rect x="837" y="298.0" width="11" height="32.0" rx="4" fill="url(#ring)" opacity="1"/><rect x="853" y="326" width="11" height="4" rx="4" fill="url(#ring)" opacity="1"/><rect x="869" y="326" width="11" height="4" rx="4" fill="url(#ring)" opacity="1"/><rect x="885" y="324.1818181818182" width="11" height="5.818181818181818" rx="4" fill="url(#ring)" opacity="1"/><rect x="901" y="324.1818181818182" width="11" height="5.818181818181818" rx="4" fill="url(#ring)" opacity="1"/><rect x="917" y="326" width="11" height="4" rx="4" fill="url(#ring)" opacity="1"/><rect x="933" y="326" width="11" height="4" rx="4" fill="url(#ring)" opacity="0.22"/><rect x="949" y="306.72727272727275" width="11" height="23.272727272727273" rx="4" fill="url(#ring)" opacity="1"/><rect x="965" y="326" width="11" height="4" rx="4" fill="url(#ring)" opacity="1"/><rect x="981" y="309.6363636363636" width="11" height="20.363636363636363" rx="4" fill="url(#ring)" opacity="1"/><rect x="997" y="318.3636363636364" width="11" height="11.636363636363637" rx="4" fill="url(#ring)" opacity="1"/></g></svg>
+<g class="panel" style="animation-delay:135ms">
+<rect x=".5" y=".5" width="1059" height="245" rx="21" fill="url(#night)" stroke="#523664"/>
+<g font-family="Arial,sans-serif" fill="#faf5ff">
+<g transform="translate(130 123)" text-anchor="middle">
+<circle r="117" fill="url(#halo)"/>
+<circle r="91" fill="none" stroke="#48355c" stroke-width="10"/>
+<circle class="ring" r="91" fill="none" stroke="url(#glow)" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100" transform="rotate(-90)" opacity="1"/>
+<text y="-42" fill="#efb2e9" font-size="15" letter-spacing="2">ACTIVITY</text>
+<text class="item" style="animation-delay:430ms" y="24" font-size="68" font-weight="bold" fill="#fbeaff">S</text>
+<text y="55" font-size="19" fill="#dcd1ff">100 / 100</text></g>
+<text x="269" y="39" font-size="27" font-weight="bold" letter-spacing="-.7">Last 30 days</text>
+<text x="1023" y="38" font-size="19" text-anchor="end" fill="#c7bbdf">14 Nov – 13 Dec 2026</text>
+<path d="M269 55H1023 M269 177H1023 M646 70V162" stroke="#493957"/>
+<g class="item" style="animation-delay:220ms"><text x="270" y="87" font-size="22" fill="#e6dcf3">Commits</text>
+<text x="614" y="87" font-size="25" font-weight="bold" text-anchor="end" fill="#ff98db">190</text></g>
+<g class="item" style="animation-delay:285ms"><text x="270" y="124" font-size="22" fill="#e6dcf3">Pull requests</text>
+<text x="614" y="124" font-size="25" font-weight="bold" text-anchor="end" fill="#c19aff">7</text></g>
+<g class="item" style="animation-delay:350ms"><text x="270" y="161" font-size="22" fill="#e6dcf3">Issues</text>
+<text x="614" y="161" font-size="25" font-weight="bold" text-anchor="end" fill="#80e7ff">1</text></g>
+<g class="item" style="animation-delay:220ms"><text x="679" y="87" font-size="22" fill="#e6dcf3">Reviews</text>
+<text x="1023" y="87" font-size="25" font-weight="bold" text-anchor="end" fill="#ff98db">0</text></g>
+<g class="item" style="animation-delay:285ms"><text x="679" y="124" font-size="22" fill="#e6dcf3">Repositories</text>
+<text x="1023" y="124" font-size="25" font-weight="bold" text-anchor="end" fill="#c19aff">4</text></g>
+<g class="item" style="animation-delay:350ms"><text x="679" y="161" font-size="22" fill="#e6dcf3">Commit days</text>
+<text x="1023" y="161" font-size="25" font-weight="bold" text-anchor="end" fill="#80e7ff">27</text></g>
+<text x="269" y="218" font-size="20" fill="#cfbfec">Daily commits</text>
+<rect class="bar" style="animation-delay:350ms" x="459" y="228.00" width="12" height="4.00" rx="4" fill="#80e7ff" opacity="0.18"/>
+<rect class="bar" style="animation-delay:365ms" x="478" y="216.73" width="12" height="15.27" rx="4" fill="#c19aff" opacity="1"/>
+<rect class="bar" style="animation-delay:380ms" x="497" y="207.18" width="12" height="24.82" rx="4" fill="#c19aff" opacity="1"/>
+<rect class="bar" style="animation-delay:395ms" x="516" y="209.09" width="12" height="22.91" rx="4" fill="#c19aff" opacity="1"/>
+<rect class="bar" style="animation-delay:410ms" x="535" y="228.00" width="12" height="4.00" rx="4" fill="#80e7ff" opacity="1"/>
+<rect class="bar" style="animation-delay:425ms" x="554" y="211.00" width="12" height="21.00" rx="4" fill="#c19aff" opacity="1"/>
+<rect class="bar" style="animation-delay:440ms" x="573" y="201.45" width="12" height="30.55" rx="4" fill="#ff98db" opacity="1"/>
+<rect class="bar" style="animation-delay:455ms" x="592" y="211.00" width="12" height="21.00" rx="4" fill="#c19aff" opacity="1"/>
+<rect class="bar" style="animation-delay:470ms" x="611" y="228.00" width="12" height="4.00" rx="4" fill="#80e7ff" opacity="1"/>
+<rect class="bar" style="animation-delay:485ms" x="630" y="207.18" width="12" height="24.82" rx="4" fill="#c19aff" opacity="1"/>
+<rect class="bar" style="animation-delay:500ms" x="649" y="228.00" width="12" height="4.00" rx="4" fill="#80e7ff" opacity="1"/>
+<rect class="bar" style="animation-delay:515ms" x="668" y="220.55" width="12" height="11.45" rx="4" fill="#80e7ff" opacity="1"/>
+<rect class="bar" style="animation-delay:530ms" x="687" y="218.64" width="12" height="13.36" rx="4" fill="#c19aff" opacity="1"/>
+<rect class="bar" style="animation-delay:545ms" x="706" y="218.64" width="12" height="13.36" rx="4" fill="#c19aff" opacity="1"/>
+<rect class="bar" style="animation-delay:560ms" x="725" y="203.36" width="12" height="28.64" rx="4" fill="#ff98db" opacity="1"/>
+<rect class="bar" style="animation-delay:575ms" x="744" y="222.45" width="12" height="9.55" rx="4" fill="#80e7ff" opacity="1"/>
+<rect class="bar" style="animation-delay:590ms" x="763" y="228.00" width="12" height="4.00" rx="4" fill="#80e7ff" opacity="0.18"/>
+<rect class="bar" style="animation-delay:605ms" x="782" y="190.00" width="12" height="42.00" rx="4" fill="#ff98db" opacity="1"/>
+<rect class="bar" style="animation-delay:620ms" x="801" y="228.00" width="12" height="4.00" rx="4" fill="#80e7ff" opacity="1"/>
+<rect class="bar" style="animation-delay:635ms" x="820" y="211.00" width="12" height="21.00" rx="4" fill="#c19aff" opacity="1"/>
+<rect class="bar" style="animation-delay:650ms" x="839" y="228.00" width="12" height="4.00" rx="4" fill="#80e7ff" opacity="1"/>
+<rect class="bar" style="animation-delay:665ms" x="858" y="228.00" width="12" height="4.00" rx="4" fill="#80e7ff" opacity="1"/>
+<rect class="bar" style="animation-delay:680ms" x="877" y="228.00" width="12" height="4.00" rx="4" fill="#80e7ff" opacity="1"/>
+<rect class="bar" style="animation-delay:695ms" x="896" y="228.00" width="12" height="4.00" rx="4" fill="#80e7ff" opacity="1"/>
+<rect class="bar" style="animation-delay:710ms" x="915" y="228.00" width="12" height="4.00" rx="4" fill="#80e7ff" opacity="1"/>
+<rect class="bar" style="animation-delay:725ms" x="934" y="228.00" width="12" height="4.00" rx="4" fill="#80e7ff" opacity="0.18"/>
+<rect class="bar" style="animation-delay:740ms" x="953" y="216.73" width="12" height="15.27" rx="4" fill="#c19aff" opacity="1"/>
+<rect class="bar" style="animation-delay:755ms" x="972" y="228.00" width="12" height="4.00" rx="4" fill="#80e7ff" opacity="1"/>
+<rect class="bar" style="animation-delay:770ms" x="991" y="218.64" width="12" height="13.36" rx="4" fill="#c19aff" opacity="1"/>
+<rect class="bar" style="animation-delay:785ms" x="1010" y="222.45" width="12" height="9.55" rx="4" fill="#80e7ff" opacity="1"/>
+</g></g></svg>

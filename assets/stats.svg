@@ -1,14 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="174" viewBox="0 0 1060 174">
-<title>Lifetime · 580 commits, 10 pull requests, 134 issues in public repositories</title>
-<defs><linearGradient id="mist" x2="1" y2=".3"><stop stop-color="#fbe3f7"/><stop offset=".52" stop-color="#f7f5f8"/><stop offset="1" stop-color="#e7dcff"/></linearGradient></defs>
-<rect width="1060" height="174" rx="25" fill="url(#mist)"/>
-<g font-family="Arial, sans-serif" fill="#211d27">
-<path fill="#a267ff" d="M56 46Q58 67 79 69Q58 71 56 92Q54 71 33 69Q54 67 56 46"/>
-<text x="92" y="80" font-size="32" letter-spacing="-1">Activity</text>
-<text x="93" y="114" font-size="19" fill="#5b34a0">Lifetime</text><path stroke="#5b34a0" opacity=".19" d="M278 42v90"/>
-<g text-anchor="middle"><text x="405" y="90" font-size="55" letter-spacing="-2">580</text>
-<text x="405" y="125" font-size="22" fill="#5b34a0">Commits</text></g><path stroke="#5b34a0" opacity=".19" d="M532 42v90"/>
-<g text-anchor="middle"><text x="659" y="90" font-size="55" letter-spacing="-2">10</text>
-<text x="659" y="125" font-size="22" fill="#5b34a0">Pull requests</text></g><path stroke="#5b34a0" opacity=".19" d="M786 42v90"/>
-<g text-anchor="middle"><text x="913" y="90" font-size="55" letter-spacing="-2">134</text>
-<text x="913" y="125" font-size="22" fill="#5b34a0">Issues</text></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="100" viewBox="0 0 1060 100">
+<title>Lifetime · 581 commits, 10 pull requests, 134 issues in public repositories</title>
+<style>
+@keyframes rise { from { opacity:0; transform:translateY(9px) } }
+@keyframes trace { from { stroke-dasharray:0 100 } }
+@keyframes grow { from { transform:scaleY(0) } }
+@media (prefers-reduced-motion:no-preference) {
+  .panel,.item { animation:rise 480ms cubic-bezier(.22,1,.36,1) backwards }
+  .ring { animation:trace 950ms cubic-bezier(.3,0,.16,1) 240ms backwards }
+  .bar { transform-origin:0 232px; animation:grow 420ms cubic-bezier(.22,1,.36,1) backwards }
+}
+</style>
+
+<defs>
+<linearGradient id="night" x2="1" y2=".23">
+  <stop stop-color="#44204d"/><stop offset=".29" stop-color="#221630"/>
+  <stop offset=".68" stop-color="#19162e"/><stop offset="1" stop-color="#202447"/>
+</linearGradient>
+<linearGradient id="glow" x2=".95" y2=".75">
+  <stop stop-color="#87edff"/><stop offset=".44" stop-color="#ab78ff"/><stop offset="1" stop-color="#ff86dc"/>
+</linearGradient>
+<radialGradient id="halo">
+  <stop stop-color="#271732"/><stop offset=".65" stop-color="#20142e"/>
+  <stop offset=".82" stop-color="#7c42b3" stop-opacity=".48"/><stop offset="1" stop-color="#912fac" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<g class="panel" style="animation-delay:0ms">
+<rect x=".5" y=".5" width="1059" height="99" rx="21" fill="url(#night)" stroke="#523664"/>
+<g font-family="Arial,sans-serif" fill="#faf5ff">
+<path fill="url(#glow)" d="M56 23Q58 48 83 50Q58 52 56 77Q54 52 29 50Q54 48 56 23"/>
+<text x="96" y="60" font-size="30" letter-spacing="-1">Lifetime</text>
+<path stroke="#574269" d="M260 22v56"/>
+<g class="item" style="animation-delay:80ms" text-anchor="middle">
+<text x="393" y="48" font-size="40" font-weight="bold" letter-spacing="-1" fill="#ff98db">581</text>
+<text x="393" y="79" font-size="21" fill="#e1d6f4">Commits</text></g>
+<path stroke="#574269" d="M526 22v56"/>
+<g class="item" style="animation-delay:145ms" text-anchor="middle">
+<text x="659" y="48" font-size="40" font-weight="bold" letter-spacing="-1" fill="#c19aff">10</text>
+<text x="659" y="79" font-size="21" fill="#e1d6f4">Pull requests</text></g>
+<path stroke="#574269" d="M792 22v56"/>
+<g class="item" style="animation-delay:210ms" text-anchor="middle">
+<text x="925" y="48" font-size="40" font-weight="bold" letter-spacing="-1" fill="#80e7ff">134</text>
+<text x="925" y="79" font-size="21" fill="#e1d6f4">Issues</text></g>
+</g></g></svg>
