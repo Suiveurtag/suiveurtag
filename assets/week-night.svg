@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="313" viewBox="0 0 1060 313">
+<title>7 days ending 2026-12-13 · 4-day streak · Activity grade B · 69/100</title>
+<style>
+@keyframes rise { from { opacity:0; transform:translateY(9px) } }
+@keyframes trace { from { stroke-dasharray:0 100 } }
+@media (prefers-reduced-motion:no-preference) {
+  .panel,.item { animation:rise 480ms cubic-bezier(.22,1,.36,1) backwards }
+  .ring { animation:trace 950ms cubic-bezier(.3,0,.16,1) 240ms backwards }
+}
+</style>
+
+<defs>
+<linearGradient id="night" x2="1" y2=".23">
+  <stop stop-color="#44204d"/><stop offset=".29" stop-color="#221630"/>
+  <stop offset=".68" stop-color="#19162e"/><stop offset="1" stop-color="#202447"/>
+</linearGradient>
+<linearGradient id="glow" x2=".95" y2=".75">
+  <stop stop-color="#87edff"/><stop offset=".44" stop-color="#ab78ff"/><stop offset="1" stop-color="#ff86dc"/>
+</linearGradient>
+<radialGradient id="halo">
+  <stop stop-color="#271732"/><stop offset=".65" stop-color="#20142e"/>
+  <stop offset=".82" stop-color="#7c42b3" stop-opacity=".48"/><stop offset="1" stop-color="#912fac" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<g class="panel" style="animation-delay:135ms">
+<rect x=".5" y=".5" width="1059" height="312" rx="21" fill="url(#night)" stroke="#523664"/>
+<g font-family="Arial,sans-serif" fill="#faf5ff">
+<g transform="translate(130 98) scale(.85)" text-anchor="middle">
+<circle r="117" fill="url(#halo)"/>
+<circle r="91" fill="none" stroke="#48355c" stroke-width="10"/>
+<circle class="ring" r="91" fill="none" stroke="url(#glow)" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="69 100" transform="rotate(-90)" opacity="1"/>
+<text y="-42" fill="#efb2e9" font-size="15" letter-spacing="2">ACTIVITY</text>
+<text class="item" style="animation-delay:430ms" y="24" font-size="68" font-weight="bold" fill="#fbeaff">B</text>
+<text y="55" font-size="19" fill="#dcd1ff">69 / 100</text></g>
+<text x="269" y="39" font-size="27" font-weight="bold" letter-spacing="-.7">Last 7 days</text>
+<text x="1023" y="38" font-size="19" text-anchor="end" fill="#c7bbdf">07 Dec – 13 Dec 2026</text>
+<path d="M269 55H1023 M646 70V174" stroke="#493957"/>
+<g class="item" style="animation-delay:220ms"><g transform="translate(270 69)" color="#ff98db" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M1 12h6m10 0h6"/></g><text x="304" y="89" font-size="22" fill="#e6dcf3">Commits</text>
+<text x="614" y="89" font-size="25" font-weight="bold" text-anchor="end" fill="#ff98db">26</text></g>
+<g class="item" style="animation-delay:285ms"><g transform="translate(270 110)" color="#c19aff" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="2.4"/><circle cx="6" cy="19" r="2.4"/><circle cx="18" cy="19" r="2.4"/><path d="M6 8v8M18 16V9q0-4-4-4h-2m3-3-3 3 3 3"/></g><text x="304" y="130" font-size="22" fill="#e6dcf3">Pull requests</text>
+<text x="614" y="130" font-size="25" font-weight="bold" text-anchor="end" fill="#c19aff">0</text></g>
+<g class="item" style="animation-delay:350ms"><g transform="translate(270 151)" color="#80e7ff" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2" fill="currentColor"/></g><text x="304" y="171" font-size="22" fill="#e6dcf3">Issues</text>
+<text x="614" y="171" font-size="25" font-weight="bold" text-anchor="end" fill="#80e7ff">0</text></g>
+<g class="item" style="animation-delay:220ms"><g transform="translate(679 69)" color="#ff98db" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v13H9l-6 4zM8 10l3 3 5-6"/></g><text x="713" y="89" font-size="22" fill="#e6dcf3">Reviews</text>
+<text x="1023" y="89" font-size="25" font-weight="bold" text-anchor="end" fill="#ff98db">0</text></g>
+<g class="item" style="animation-delay:285ms"><g transform="translate(679 110)" color="#c19aff" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 3H7q-3 0-3 3v13q0-3 3-3h13zM4 19q0 2 3 2h13v-5M9 7h6"/></g><text x="713" y="130" font-size="22" fill="#e6dcf3">Repositories</text>
+<text x="1023" y="130" font-size="25" font-weight="bold" text-anchor="end" fill="#c19aff">2</text></g>
+<g class="item" style="animation-delay:350ms"><g transform="translate(679 151)" color="#80e7ff" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></g><text x="713" y="171" font-size="22" fill="#e6dcf3">Commit days</text>
+<text x="1023" y="171" font-size="25" font-weight="bold" text-anchor="end" fill="#80e7ff">6</text></g>
+<g transform="translate(0 -53)"><defs>
+<linearGradient id="warm"><stop stop-color="#63233d"/><stop offset=".46" stop-color="#37192f"/><stop offset="1" stop-color="#291c3b"/></linearGradient>
+<linearGradient id="fire" x2=".2" y2="1"><stop stop-color="#fff28a"/><stop offset=".46" stop-color="#ffab31"/><stop offset="1" stop-color="#ff525d"/></linearGradient>
+<radialGradient id="heat"><stop stop-color="#ff7535" stop-opacity=".65"/><stop offset="1" stop-color="#ff5135" stop-opacity="0"/></radialGradient>
+</defs>
+<style>
+@keyframes flicker {
+  25% {transform:scale(.96,1.05) skewX(3deg)}
+  60% {transform:scale(1.05,.94) skewX(-4deg)}
+  85% {transform:scale(.98,1.03) skewX(1deg)}
+}
+@keyframes pop {from{opacity:0;transform:scale(.48)} 65%{transform:scale(1.12)}}
+@keyframes ember {0%,100%{opacity:0} 35%{opacity:1} 95%,100%{transform:translate(6px,-28px);opacity:0}}
+@media(prefers-reduced-motion:no-preference){
+ .flame{transform-origin:0 40px;animation:flicker 1.65s ease-in-out infinite}
+ .ember{animation:ember 1.8s ease-out infinite}
+ .badge{animation:pop .42s ease-out backwards}
+}
+</style>
+<rect x="14" y="249" width="1032" height="104" rx="18" fill="url(#warm)" stroke="#87405b"/>
+<g transform="translate(85 302)"><ellipse rx="74" ry="51" fill="url(#heat)"/>
+<g class="flame">
+<path fill="url(#fire)" d="M-5-42C-1-25-24-20-19-3Q-27-6-27-16C-49 14-27 40 0 40C29 40 42 13 27-12Q27-3 19 0C24-21 6-37-5-42Z"/>
+<path fill="#fff394" d="M1-9C-2 3-17 8-16 21C-14 40 15 42 17 20Q18 14 13 7L10 15Q10 1 1-9"/>
+<path fill="#fffde1" d="M1 12Q-15 32 0 33Q14 32 1 12"/></g>
+<circle class="ember" cx="-37" cy="-6" r="3" fill="#ffb238"/>
+<circle class="ember" style="animation-delay:-.8s" cx="30" cy="-14" r="2.8" fill="#ffeb80"/>
+<circle class="ember" style="animation-delay:-1.3s" cx="-19" cy="-19" r="2" fill="#fffacc"/></g>
+<g transform="translate(204 302)" text-anchor="middle">
+<g class="badge" style="animation-delay:.45s"><text y="25.9" font-size="74" font-weight="900" fill="#ffcb68">4</text></g></g>
+<text x="284" y="299" font-size="28" font-weight="bold" fill="#ffddab">Day streak</text>
+<text x="285" y="327" font-size="18" fill="#ffc2be">Commits per day</text>
+<path d="M488 268v66" stroke="#794057"/><g transform="translate(542 289)"><g class="badge" style="animation-delay:540ms"><circle r="21" fill="#ae8aea"/><text y="8.049999999999999" font-size="23" font-weight="bold" text-anchor="middle" fill="#30132c">2</text></g><text y="47" text-anchor="middle" font-size="18" fill="#ffe1ce">Mon</text></g><g transform="translate(618 289)"><g class="badge" style="animation-delay:635ms"><circle r="21" fill="#ae8aea"/><text y="8.049999999999999" font-size="23" font-weight="bold" text-anchor="middle" fill="#30132c">1</text></g><text y="47" text-anchor="middle" font-size="18" fill="#ffe1ce">Tue</text></g><g transform="translate(694 289)"><g class="badge" style="animation-delay:730ms"><circle r="21" fill="#534059"/><text y="8.049999999999999" font-size="23" font-weight="bold" text-anchor="middle" fill="#e1cce3">0</text></g><text y="47" text-anchor="middle" font-size="18" fill="#ffe1ce">Wed</text></g><g transform="translate(770 289)"><g class="badge" style="animation-delay:825ms"><circle r="21" fill="url(#fire)"/><text y="8.049999999999999" font-size="23" font-weight="bold" text-anchor="middle" fill="#30132c">8</text></g><text y="47" text-anchor="middle" font-size="18" fill="#ffe1ce">Thu</text></g><path d="M791 289h34" stroke="#ff9760" stroke-width="5"/><g transform="translate(846 289)"><g class="badge" style="animation-delay:920ms"><circle r="21" fill="url(#fire)"/><text y="8.049999999999999" font-size="23" font-weight="bold" text-anchor="middle" fill="#30132c">1</text></g><text y="47" text-anchor="middle" font-size="18" fill="#ffe1ce">Fri</text></g><path d="M867 289h34" stroke="#ff9760" stroke-width="5"/><g transform="translate(922 289)"><g class="badge" style="animation-delay:1015ms"><circle r="21" fill="url(#fire)"/><text y="8.049999999999999" font-size="23" font-weight="bold" text-anchor="middle" fill="#30132c">7</text></g><text y="47" text-anchor="middle" font-size="18" fill="#ffe1ce">Sat</text></g><path d="M943 289h34" stroke="#ff9760" stroke-width="5"/><g transform="translate(998 289)"><g class="badge" style="animation-delay:1110ms"><circle r="25" fill="none" stroke="#ffcf86" stroke-width="2"/><circle r="21" fill="url(#fire)"/><text y="8.049999999999999" font-size="23" font-weight="bold" text-anchor="middle" fill="#30132c">7</text></g><text y="47" text-anchor="middle" font-size="18" fill="#ffe1ce">Sun</text></g></g></g></g></svg>

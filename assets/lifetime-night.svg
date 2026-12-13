@@ -1,13 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1060" height="100" viewBox="0 0 1060 100">
-<title>Lifetime · 581 commits, 10 pull requests, 134 issues in public repositories</title>
+<title>Lifetime · 583 commits, 10 pull requests, 134 issues in public repositories</title>
 <style>
 @keyframes rise { from { opacity:0; transform:translateY(9px) } }
 @keyframes trace { from { stroke-dasharray:0 100 } }
-@keyframes grow { from { transform:scaleY(0) } }
 @media (prefers-reduced-motion:no-preference) {
   .panel,.item { animation:rise 480ms cubic-bezier(.22,1,.36,1) backwards }
   .ring { animation:trace 950ms cubic-bezier(.3,0,.16,1) 240ms backwards }
-  .bar { transform-origin:0 232px; animation:grow 420ms cubic-bezier(.22,1,.36,1) backwards }
 }
 </style>
 
@@ -31,14 +29,17 @@
 <text x="96" y="60" font-size="30" letter-spacing="-1">Lifetime</text>
 <path stroke="#574269" d="M260 22v56"/>
 <g class="item" style="animation-delay:80ms" text-anchor="middle">
-<text x="393" y="48" font-size="40" font-weight="bold" letter-spacing="-1" fill="#ff98db">581</text>
-<text x="393" y="79" font-size="21" fill="#e1d6f4">Commits</text></g>
+<text x="393" y="48" font-size="40" font-weight="bold" letter-spacing="-1" fill="#ff98db">583</text>
+<g transform="translate(338 59)" color="#ff98db" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M1 12h6m10 0h6"/></g>
+<text x="409" y="79" font-size="21" fill="#e1d6f4">Commits</text></g>
 <path stroke="#574269" d="M526 22v56"/>
 <g class="item" style="animation-delay:145ms" text-anchor="middle">
 <text x="659" y="48" font-size="40" font-weight="bold" letter-spacing="-1" fill="#c19aff">10</text>
-<text x="659" y="79" font-size="21" fill="#e1d6f4">Pull requests</text></g>
+<g transform="translate(586 59)" color="#c19aff" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="2.4"/><circle cx="6" cy="19" r="2.4"/><circle cx="18" cy="19" r="2.4"/><path d="M6 8v8M18 16V9q0-4-4-4h-2m3-3-3 3 3 3"/></g>
+<text x="675" y="79" font-size="21" fill="#e1d6f4">Pull requests</text></g>
 <path stroke="#574269" d="M792 22v56"/>
 <g class="item" style="animation-delay:210ms" text-anchor="middle">
 <text x="925" y="48" font-size="40" font-weight="bold" letter-spacing="-1" fill="#80e7ff">134</text>
-<text x="925" y="79" font-size="21" fill="#e1d6f4">Issues</text></g>
+<g transform="translate(882 59)" color="#80e7ff" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2" fill="currentColor"/></g>
+<text x="941" y="79" font-size="21" fill="#e1d6f4">Issues</text></g>
 </g></g></svg>
