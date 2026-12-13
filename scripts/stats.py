@@ -98,7 +98,7 @@ for i,(label,n) in enumerate(zip(labels,values)):
 <text x="{x}" y="48" font-size="40" font-weight="bold" letter-spacing="-1" fill="{colors[i]}">{n:,}</text>
 <text x="{x}" y="79" font-size="21" fill="#e1d6f4">{label}</text></g>
 '''
-save('stats', svg)
+save('lifetime-night', svg)
 
 card = panel(246, f'30 days ending {today} · Activity grade {grade} · {score}/100', delay=135)
 card += f'''<g transform="translate(130 123)" text-anchor="middle">
@@ -125,4 +125,4 @@ for i,n in enumerate(days):
     h = max(4,42*n/peak)
     color = colors[0 if n/peak>.65 else 1 if n/peak>.3 else 2]
     card += f'<rect class="bar" style="animation-delay:{350+i*15}ms" x="{459+i*19}" y="{232-h:.2f}" width="12" height="{h:.2f}" rx="4" fill="{color}" opacity="{1 if n else 0.18}"/>\n'
-save('recent',card)
+save('month-night',card)
