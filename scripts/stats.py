@@ -1,70 +1,81 @@
 import json
+import re
 import subprocess
-from collections import Counter
 from datetime import datetime, timedelta, timezone, date
 from pathlib import Path
+from urllib.request import Request, urlopen
 
 today = datetime.now(timezone.utc).date()
-fields = ['commit', 'pullRequest', 'issue', 'pullRequestReview']
+start = today - timedelta(days=6)
+first_day = date(2025, 1, 7)
 
-def activity(start, end, detailed=False):
-    selections = []
-    for field in fields[:4 if detailed else 3]:
-        detail = ' nodes{occurredAt commitCount}' if detailed and field == 'commit' else ''
-        selections.append(field + 'ContributionsByRepository(maxRepositories:100){repository{id isPrivate} contributions(first:40){totalCount' + detail + '}}')
-    query = ('{user(login:"Suiveurtag"){contributionsCollection(from:"' + str(start)
-             + 'T00:00:00Z",to:"' + str(end) + 'T23:59:59Z"){' + ' '.join(selections) + '}}}')
+def calendar_year(year):
+    last = min(today, date(year, 12, 31))
+    url = f'https://github.com/users/Suiveurtag/contributions?from={year}-01-01&to={last}'
+    with urlopen(Request(url, headers={'Accept-Language': 'en-US'}), timeout=30) as response:
+        html = response.read().decode()
+    # GitHub orders cells by weekday. Match each tooltip by ID, never by position.
+    dates = {}
+    for cell in re.findall(r'<td\b[^>]*data-date="[^>]+>', html):
+        attrs = dict(re.findall(r'([\w-]+)="([^"]*)"', cell))
+        dates[attrs['id']] = date.fromisoformat(attrs['data-date'])
+    counts = {}
+    for key, value in re.findall(r'<tool-tip\b[^>]*\bfor="([^"]+)"[^>]*>\s*(No|[\d,]+) contributions? on', html):
+        if key in dates:
+            counts[dates[key]] = 0 if value == 'No' else int(value.replace(',', ''))
+    day = max(first_day, date(year,1,1))
+    result = {}
+    while day <= last:
+        if day not in counts:
+            raise ValueError(f'Incomplete public calendar on {day}')
+        result[day] = counts[day]
+        day += timedelta(days=1)
+    return result
+
+def public_details(first, last, weekly=False):
+    fields = ['pullRequest', 'issue']
+    if weekly:
+        fields += ['pullRequestReview', 'commit']
+    keys = [field+'ContributionsByRepository' for field in fields]
+    selections = ' '.join(key+'(maxRepositories:100){repository{id isPrivate} contributions(first:1){totalCount}}' for key in keys)
+    query = ('{user(login:"Suiveurtag"){contributionsCollection(from:"' + str(first)
+             + 'T00:00:00Z",to:"' + str(last) + 'T23:59:59Z"){' + selections + '}}}')
     data = json.loads(subprocess.check_output(['gh','api','graphql','-f','query='+query]))
     collection = data['data']['user']['contributionsCollection']
-    counts, repos, daily = [], set(), Counter()
-    for field in fields[:len(selections)]:
-        rows = collection[field+'ContributionsByRepository']
+    counts, repos = [], set()
+    for key in keys:
+        rows = collection[key]
         if len(rows) >= 100:
             raise RuntimeError('Check repository limit before updating')
-        total = 0
-        for row in rows:
-            if row['repository']['isPrivate']:
-                continue
-            repos.add(row['repository']['id'])
-            contributions = row['contributions']
-            if detailed and field == 'commit':
-                for node in contributions['nodes']:
-                    day = date.fromisoformat(node['occurredAt'][:10])
-                    if start <= day <= end:
-                        daily[day] += node['commitCount']
-                        total += node['commitCount']
-            else:
-                total += contributions['totalCount']
-        counts.append(total)
-    return counts, len(repos), daily
+        public = [r for r in rows if not r['repository']['isPrivate']]
+        repos.update(r['repository']['id'] for r in public)
+        counts.append(sum(r['contributions']['totalCount'] for r in public))
+    return counts[:3], len(repos)
 
-years = [activity(date(y,1,1), min(today,date(y,12,31)))[0] for y in range(2025,today.year+1)]
-values = list(map(sum,zip(*years)))
-start = today - timedelta(days=6)
-recent, repos, daily = activity(start,today,True)
+years = range(first_day.year, today.year+1)
+daily = {}
+for year in years:
+    daily.update(calendar_year(year))
 days = [daily[start+timedelta(days=i)] for i in range(7)]
 active = sum(n>0 for n in days)
-def commit_streak(history, first, last):
-    cursor = last if history.get(last) else last - timedelta(days=1)
-    count = 0
-    while True:
-        if cursor < first:
-            first = cursor - timedelta(days=27)
-            history = activity(first, cursor, True)[2]
-        if not history.get(cursor):
-            return count
-        count += 1
-        cursor -= timedelta(days=1)
+cursor = today if daily[today] else today - timedelta(days=1)
+streak = 0
+while daily.get(cursor):
+    streak += 1
+    cursor -= timedelta(days=1)
+score = round(50*active/7) + min(50,sum(days))
 
-streak = commit_streak(daily, start, today)
-score = round(50*active/7) + min(35,recent[0]) + min(15,5*sum(recent[1:]))
+annual = [public_details(date(y,1,1), min(today,date(y,12,31)))[0] for y in years]
+values = [sum(daily.values()), *map(sum, zip(*annual))]
+details, repos = public_details(start,today,True)
+recent = [sum(days), *details]
 grade = next(label for threshold,label in [(95,'S'),(85,'A+'),(75,'A'),(60,'B'),(40,'C'),(0,'D')] if score>=threshold)
 
 colors = ['#ff98db', '#c19aff', '#80e7ff']
-labels = ['Commits', 'Pull requests', 'Issues']
+labels = ['Contributions', 'Pull requests', 'Issues']
 
 icons = [
-    '<circle cx="12" cy="12" r="5"/><path d="M1 12h6m10 0h6"/>',
+    '<path d="M2 12h5l3-9 4 18 3-9h5"/>',
     '<circle cx="6" cy="5" r="2.4"/><circle cx="6" cy="19" r="2.4"/><circle cx="18" cy="19" r="2.4"/><path d="M6 8v8M18 16V9q0-4-4-4h-2m3-3-3 3 3 3"/>',
     '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2" fill="currentColor"/>',
     '<path d="M3 4h18v13H9l-6 4zM8 10l3 3 5-6"/>',
@@ -110,7 +121,7 @@ def panel(height, title, delay=0):
 def save(name, body):
     Path(f'assets/{name}.svg').write_text(body+'</g></g></svg>\n', encoding='utf-8')
 
-svg = panel(100, f'Lifetime · {values[0]} commits, {values[1]} pull requests, {values[2]} issues in public repositories')
+svg = panel(100, f'Lifetime · {values[0]} calendar contributions, {values[1]} pull requests, {values[2]} issues in public repositories')
 svg += '''<path fill="url(#glow)" d="M56 23Q58 48 83 50Q58 52 56 77Q54 52 29 50Q54 48 56 23"/>
 <text x="96" y="60" font-size="30" letter-spacing="-1">Lifetime</text>
 '''
@@ -119,12 +130,12 @@ for i,(label,n) in enumerate(zip(labels,values)):
     svg += f'''<path stroke="#574269" d="M{x-133} 22v56"/>
 <g class="item" style="animation-delay:{80+i*65}ms" text-anchor="middle">
 <text x="{x}" y="48" font-size="40" font-weight="bold" letter-spacing="-1" fill="{colors[i]}">{n:,}</text>
-{icon(i,x-[55,73,43][i],59,colors[i])}
+{icon(i,x-[78,73,43][i],59,colors[i])}
 <text x="{x+16}" y="79" font-size="21" fill="#e1d6f4">{label}</text></g>
 '''
 save('lifetime-night', svg)
 
-card = panel(313, f'7 days ending {today} · {streak}-day streak · Activity grade {grade} · {score}/100', delay=135)
+card = panel(313, f'7 days ending {today} · {recent[0]} contributions · {streak}-day streak · Activity grade {grade} · {score}/100', delay=135)
 card += f'''<g transform="translate(130 98) scale(.85)" text-anchor="middle">
 <circle r="117" fill="url(#halo)"/>
 <circle r="91" fill="none" stroke="#48355c" stroke-width="10"/>
@@ -136,7 +147,7 @@ card += f'''<g transform="translate(130 98) scale(.85)" text-anchor="middle">
 <text x="1023" y="38" font-size="19" text-anchor="end" fill="#c7bbdf">{start:%d %b} – {today:%d %b %Y}</text>
 <path d="M269 55H1023 M646 70V174" stroke="#493957"/>
 '''
-for i,(label,n) in enumerate(zip(labels+['Reviews','Repositories','Commit days'],recent+[repos,active])):
+for i,(label,n) in enumerate(zip(labels+['Reviews','Repositories','Active days'],recent+[repos,active])):
     x = 270 + (i//3)*409
     y = 89 + (i%3)*41
     color = colors[i%3]
@@ -187,7 +198,7 @@ def streak_strip(count, days):
 <g transform="translate(204 302)" text-anchor="middle">
 <g class="badge" style="animation-delay:.45s"><text y="{size*.35}" font-size="{size}" font-weight="900" fill="#ffcb68">{count}</text></g></g>
 <text x="284" y="299" font-size="28" font-weight="bold" fill="#ffddab">Day streak</text>
-<text x="285" y="327" font-size="18" fill="#ffc2be">Commits per day</text>
+<text x="285" y="327" font-size="18" fill="#ffc2be">Contributions / day</text>
 <path d="M488 268v66" stroke="#794057"/>'''
     for i, n in enumerate(days):
         current = first <= i <= end
